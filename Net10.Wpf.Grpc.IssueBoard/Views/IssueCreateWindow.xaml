@@ -1,0 +1,52 @@
+<Window x:Class="Net10.Wpf.Grpc.IssueBoard.Views.IssueCreateWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Issue Create" Height="500" Width="700"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid Grid.Row="0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="120"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Row="0" Grid.Column="0" Margin="0,5">
+                <Run Text="&#35352;&#20837;&#32773;&#27663;&#21517;: "/>
+                <Run Text="*" Foreground="Red"/>
+            </TextBlock>
+            <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding AuthorName}" MaxLength="50" Margin="5,5"/>
+            <TextBlock Grid.Row="1" Grid.Column="0" Text="&#12459;&#12486;&#12468;&#12522;&#21517;:" Margin="0,5"/>
+            <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding Category}" MaxLength="30" Margin="5,5"/>
+            <TextBlock Grid.Row="2" Grid.Column="0" Margin="0,5">
+                <Run Text="&#35506;&#38988;&#12479;&#12452;&#12488;&#12523;: "/>
+                <Run Text="*" Foreground="Red"/>
+            </TextBlock>
+            <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding Title}" MaxLength="100" Margin="5,5"/>
+        </Grid>
+        <Grid Grid.Row="1" Margin="0,10,0,10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <TextBlock Grid.Row="0" Margin="0,5">
+                <Run Text="&#35506;&#38988;&#12398;&#25991;&#38754;: "/>
+                <Run Text="*" Foreground="Red"/>
+            </TextBlock>
+            <TextBox Grid.Row="1" Text="{Binding Description, UpdateSourceTrigger=PropertyChanged}" TextWrapping="Wrap" MaxLength="2000" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" Margin="0,5"/>
+        </Grid>
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
+            <TextBlock Text="* &#12399;&#24517;&#38920;&#38917;&#30446;&#12391;&#12377;" VerticalAlignment="Center" Margin="0,0,20,0" Foreground="Gray"/>
+            <Button Content="&#30331;&#37682;" Command="{Binding CreateCommand}" Width="100" Height="30" Margin="5,0"/>
+            <Button Content="&#25147;&#12427;" Command="{Binding CancelCommand}" Width="100" Height="30" Margin="5,0"/>
+        </StackPanel>
+    </Grid>
+</Window>

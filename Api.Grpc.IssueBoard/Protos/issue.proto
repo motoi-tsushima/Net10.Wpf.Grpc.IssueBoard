@@ -1,0 +1,83 @@
+syntax = "proto3";
+
+option csharp_namespace = "Api.Grpc.IssueBoard.Protos";
+
+package issue;
+
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/empty.proto";
+
+// 課題管理サービス
+service IssueService {
+  // 課題一覧取得
+  rpc GetIssues(google.protobuf.Empty) returns (IssuesResponse);
+  
+  // 課題詳細取得
+  rpc GetIssue(GetIssueRequest) returns (IssueDto);
+  
+  // 課題新規登録
+  rpc CreateIssue(CreateIssueRequest) returns (IssueDto);
+  
+  // 課題更新
+  rpc UpdateIssue(UpdateIssueRequest) returns (IssueDto);
+  
+  // 課題削除
+  rpc DeleteIssue(DeleteIssueRequest) returns (google.protobuf.Empty);
+}
+
+// 課題DTO
+message IssueDto {
+  int32 id = 1;
+  string author_name = 2;
+  google.protobuf.Timestamp created_at = 3;
+  string category = 4;
+  string title = 5;
+  string description = 6;
+  IssueStatus status = 7;
+  string resolution = 8;
+  string resolver_name = 9;
+  google.protobuf.Timestamp resolved_at = 10;
+}
+
+// ステータス列挙型
+enum IssueStatus {
+  NOT_STARTED = 0;        // 未着手
+  IN_PROGRESS = 1;        // 着手中
+  RESOLUTION_FAILED = 2;  // 解決失敗
+  CANNOT_VERIFY = 3;      // 課題確認不能
+  RESOLVED = 4;           // 解決済み
+}
+
+// 課題一覧レスポンス
+message IssuesResponse {
+  repeated IssueDto issues = 1;
+}
+
+// 課題取得リクエスト
+message GetIssueRequest {
+  int32 id = 1;
+}
+
+// 課題新規登録リクエスト
+message CreateIssueRequest {
+  string author_name = 1;
+  string category = 2;
+  string title = 3;
+  string description = 4;
+}
+
+// 課題更新リクエスト
+message UpdateIssueRequest {
+  int32 id = 1;
+  string category = 2;
+  string title = 3;
+  string description = 4;
+  IssueStatus status = 5;
+  string resolution = 6;
+  string resolver_name = 7;
+}
+
+// 課題削除リクエスト
+message DeleteIssueRequest {
+  int32 id = 1;
+}
